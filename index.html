@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roni Hasan — Security Analyst Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for a cybersecurity professional and SOC analyst. Shows experience, certifications, skills, CTF achievements, and contact information. Dark-themed cybersecurity portfolio with green accents.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e17;--bg2:#111827;--bg3:#1a2332;--bg4:#1f2d3d;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --accent:#22d3ee;--accent2:#06b6d4;--accent3:#0891b2;
+  --green:#34d399;--green2:#10b981;
+  --red:#f87171;--yellow:#fbbf24;--purple:#a78bfa;
+  --border:#1e293b;--border2:#334155;
+  --card:#0f172a;--card2:#162032;
+  --glow:0 0 20px rgba(34,211,238,0.15);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--accent3);color:#fff}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:var(--green)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:all .3s;backdrop-filter:blur(12px);background:rgba(10,14,23,0.8);border-bottom:1px solid transparent}
+nav.scrolled{border-bottom-color:var(--border)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:1.1rem;color:var(--accent)}
+.nav-logo span{color:var(--green)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text2);font-size:.875rem;font-weight:500;position:relative;padding:4px 0}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-30%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,0.06) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-20%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,0.04) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;border:1px solid var(--border2);background:var(--card);font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--green);margin-bottom:24px;letter-spacing:.5px}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.02em}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--accent),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-subtitle{font-size:1.15rem;color:var(--text2);max-width:620px;margin-bottom:32px;line-height:1.7}
+.hero-links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-size:.875rem;font-weight:600;transition:all .25s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent3),var(--accent2));color:#0a0e17}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(34,211,238,0.3);color:#0a0e17}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+.hero-stats{display:flex;gap:40px;margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
+.stat-item .stat-num{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:700;color:var(--accent)}
+.stat-item .stat-label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+
+/* SECTIONS */
+section{padding:80px 0}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+.section-title{font-size:clamp(1.75rem,4vw,2.25rem);font-weight:700;margin-bottom:16px;letter-spacing:-.01em}
+.section-desc{color:var(--text2);max-width:600px;margin-bottom:48px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-text p{color:var(--text2);margin-bottom:16px;line-height:1.8}
+.about-highlights{display:flex;flex-direction:column;gap:16px}
+.highlight-card{padding:20px;border-radius:12px;background:var(--card);border:1px solid var(--border);transition:all .3s}
+.highlight-card:hover{border-color:var(--accent);box-shadow:var(--glow)}
+.highlight-card .hl-icon{font-size:1.4rem;margin-bottom:8px}
+.highlight-card h4{font-size:.9rem;font-weight:600;margin-bottom:4px}
+.highlight-card p{font-size:.8rem;color:var(--text3);line-height:1.5}
+
+/* EXPERIENCE */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--accent),var(--green),var(--border))}
+.tl-item{position:relative;margin-bottom:40px}
+.tl-item:last-child{margin-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-36px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 3px var(--accent3)}
+.tl-item.current::before{background:var(--green);box-shadow:0 0 0 3px var(--green2),0 0 12px rgba(52,211,153,0.4)}
+.tl-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.tl-title{font-size:1.05rem;font-weight:600}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);padding:4px 10px;background:rgba(34,211,238,0.08);border-radius:6px;white-space:nowrap}
+.tl-company{font-size:.875rem;color:var(--green);margin-bottom:8px}
+.tl-bullets{list-style:none;padding:0}
+.tl-bullets li{font-size:.85rem;color:var(--text2);padding:4px 0 4px 20px;position:relative;line-height:1.6}
+.tl-bullets li::before{content:'▹';position:absolute;left:0;color:var(--accent)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.skill-card{padding:24px;border-radius:14px;background:var(--card);border:1px solid var(--border);transition:all .3s;position:relative;overflow:hidden}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--glow)}
+.skill-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--green));opacity:0;transition:opacity .3s}
+.skill-card:hover::after{opacity:1}
+.skill-card h3{font-size:.9rem;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.skill-card h3 .sk-icon{font-size:1.1rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.skill-tag{padding:4px 10px;border-radius:6px;font-size:.72rem;font-family:'JetBrains Mono',monospace;background:var(--bg3);color:var(--text2);border:1px solid var(--border);transition:all .2s}
+.skill-card:hover .skill-tag{border-color:var(--border2)}
+
+/* CERTIFICATIONS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.cert-card{display:flex;gap:16px;padding:20px;border-radius:12px;background:var(--card);border:1px solid var(--border);transition:all .3s;align-items:flex-start}
+.cert-card:hover{border-color:var(--accent);box-shadow:var(--glow)}
+.cert-badge{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.7rem;font-family:'JetBrains Mono',monospace;flex-shrink:0;letter-spacing:.5px}
+.cert-badge.blue{background:rgba(34,211,238,0.12);color:var(--accent);border:1px solid rgba(34,211,238,0.2)}
+.cert-badge.green{background:rgba(52,211,153,0.12);color:var(--green);border:1px solid rgba(52,211,153,0.2)}
+.cert-badge.purple{background:rgba(167,139,250,0.12);color:var(--purple);border:1px solid rgba(167,139,250,0.2)}
+.cert-badge.yellow{background:rgba(251,191,36,0.12);color:var(--yellow);border:1px solid rgba(251,191,36,0.2)}
+.cert-info h4{font-size:.9rem;font-weight:600;margin-bottom:2px}
+.cert-info .cert-issuer{font-size:.8rem;color:var(--green)}
+.cert-info .cert-date{font-size:.72rem;color:var(--text3);margin-top:4px;font-family:'JetBrains Mono',monospace}
+
+/* CTF */
+.ctf-section{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.platforms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:40px}
+.platform-card{padding:20px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);transition:all .3s}
+.platform-card:hover{border-color:var(--accent)}
+.platform-card .pf-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.platform-card h4{font-size:.9rem;font-weight:600}
+.platform-card .pf-handle{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);padding:3px 8px;background:rgba(34,211,238,0.08);border-radius:4px}
+.platform-card p{font-size:.8rem;color:var(--text2);line-height:1.6}
+
+.ctf-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ctf-card{padding:20px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);transition:all .3s}
+.ctf-card:hover{border-color:var(--green)}
+.ctf-card h4{font-size:.9rem;font-weight:600;margin-bottom:4px}
+.ctf-card .ctf-rank{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--green);margin-bottom:6px}
+.ctf-card p{font-size:.78rem;color:var(--text3);line-height:1.5}
+
+/* EDUCATION */
+.edu-cards{display:flex;flex-direction:column;gap:16px}
+.edu-card{display:flex;gap:20px;padding:24px;border-radius:12px;background:var(--card);border:1px solid var(--border);transition:all .3s;align-items:flex-start}
+.edu-card:hover{border-color:var(--accent)}
+.edu-icon{width:48px;height:48px;border-radius:10px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.15);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.edu-card h4{font-size:1rem;font-weight:600;margin-bottom:2px}
+.edu-card .edu-school{font-size:.85rem;color:var(--green);margin-bottom:4px}
+.edu-card .edu-meta{font-size:.75rem;color:var(--text3);font-family:'JetBrains Mono',monospace}
+
+/* CONTACT */
+.contact-section{background:var(--card);border-top:1px solid var(--border)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:800px}
+.contact-card{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);transition:all .3s}
+.contact-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.contact-card .cc-icon{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-card .cc-icon.email{background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.15)}
+.contact-card .cc-icon.phone{background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.15)}
+.contact-card .cc-icon.linkedin{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.15)}
+.contact-card .cc-icon.loc{background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.15)}
+.contact-card .cc-label{font-size:.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.contact-card .cc-value{font-size:.85rem;color:var(--text);font-weight:500}
+
+/* FOOTER */
+footer{padding:32px 0;border-top:1px solid var(--border);text-align:center}
+footer p{font-size:.75rem;color:var(--text3)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:60px;left:0;right:0;background:var(--bg);flex-direction:column;padding:24px;gap:16px;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .hero-stats{gap:24px;flex-wrap:wrap}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .certs-grid{grid-template-columns:1fr}
+  .platforms-grid{grid-template-columns:1fr}
+  .ctf-results{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.2rem}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="nav-logo" href="#">roni<span>.sec</span></a>
+    <button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="#about" onclick="this.closest('.nav-links').classList.remove('open')">About</a></li>
+      <li><a href="#experience" onclick="this.closest('.nav-links').classList.remove('open')">Experience</a></li>
+      <li><a href="#skills" onclick="this.closest('.nav-links').classList.remove('open')">Skills</a></li>
+      <li><a href="#certs" onclick="this.closest('.nav-links').classList.remove('open')">Certifications</a></li>
+      <li><a href="#ctf" onclick="this.closest('.nav-links').classList.remove('open')">CTF</a></li>
+      <li><a href="#education" onclick="this.closest('.nav-links').classList.remove('open')">Education</a></li>
+      <li><a href="#contact" onclick="this.closest('.nav-links').classList.remove('open')">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag"><span class="dot"></span> Open to Opportunities</div>
+      <h1>Roni Hasan<br><span class="gradient">Security Analyst</span></h1>
+      <p class="hero-subtitle">Blue Team &amp; SOC Analyst with hands-on experience in SIEM monitoring, alert triage, endpoint detection &amp; response, and incident investigation. Currently deployed at the National Board of Revenue, Dhaka.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#contact">Get in Touch</a>
+        <a class="btn btn-outline" href="#experience">View Experience</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Certifications</div></div>
+        <div class="stat-item"><div class="stat-num">250+</div><div class="stat-label">Labs Completed</div></div>
+        <div class="stat-item"><div class="stat-num">Top 1%</div><div class="stat-label">TryHackMe</div></div>
+        <div class="stat-item"><div class="stat-num">140+</div><div class="stat-label">CTF Challenges</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-label">// About Me</div>
+    <div class="section-title">Who I Am</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am a dedicated Blue Team and SOC Analyst focused on protecting organizational systems through continuous monitoring, threat detection, and incident response. I specialize in analyzing security alerts, investigating suspicious activities, and strengthening defenses against cyber threats.</p>
+        <p>With a strong understanding of SIEM tools, network security, and threat intelligence, I work proactively to identify vulnerabilities, mitigate risks, and ensure a secure environment. My experience spans both offensive and defensive security, giving me a well-rounded perspective on modern cyber threats.</p>
+        <p>I actively participate in CTF competitions and security challenges, sharpening my skills in reverse engineering, binary exploitation, forensics, and web security. I believe in continuous learning and contributing to the cybersecurity community.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <div class="hl-icon">&#128737;</div>
+          <h4>Blue Team &amp; SOC Operations</h4>
+          <p>Alert triage, incident investigation, threat hunting, and security monitoring across enterprise environments.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-icon">&#128269;</div>
+          <h4>VAPT &amp; Penetration Testing</h4>
+          <p>Web, API, and network penetration testing with comprehensive reporting and remediation guidance.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-icon">&#129302;</div>
+          <h4>Malware Analysis &amp; Forensics</h4>
+          <p>Reverse engineering, sandbox analysis, memory forensics, and digital evidence examination.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-icon">&#127942;</div>
+          <h4>CTF Competitor</h4>
+          <p>Active CTF player specializing in PWN, reverse engineering, forensics, and web exploitation challenges.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-label">// Experience</div>
+    <div class="section-title">Professional Journey</div>
+    <p class="section-desc">Building expertise through real-world security operations, penetration testing, and EDR deployments.</p>
+    <div class="timeline">
+      <div class="tl-item current">
+        <div class="tl-header">
+          <div class="tl-title">Security Analyst — Level 1</div>
+          <div class="tl-date">Nov 2026 — Present</div>
+        </div>
+        <div class="tl-company">Technodera Ltd, deployed at National Board of Revenue (NBR), Dhaka</div>
+        <ul class="tl-bullets">
+          <li>Perform security monitoring and alert analysis using SIEM tools</li>
+          <li>Assist in security incident investigation and initial response</li>
+          <li>Monitor endpoint and network security events; analyze suspicious activity</li>
+          <li>Support incident documentation and escalation procedures</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-header">
+          <div class="tl-title">VAPT Analyst</div>
+          <div class="tl-date">Jan 2026 — Aug 2026</div>
+        </div>
+        <div class="tl-company">UBINCO (NBFI), IPDC</div>
+        <ul class="tl-bullets">
+          <li>Conducted VAPT on web applications and infrastructure; identified vulnerabilities and attack vectors</li>
+          <li>Prepared penetration testing reports with reproduction steps, business impact, and remediation</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-header">
+          <div class="tl-title">Coordinator</div>
+          <div class="tl-date">Aug 2025 — Nov 2026</div>
+        </div>
+        <div class="tl-company">HackToLive Academy, Dhaka</div>
+        <ul class="tl-bullets">
+          <li>Coordinated cybersecurity training activities, events, and community engagement</li>
+          <li>Served as Campus Ambassador at University of Asia Pacific</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-header">
+          <div class="tl-title">EDR Deployment Engineer</div>
+          <div class="tl-date">Mar 2025 — Dec 2025</div>
+        </div>
+        <div class="tl-company">Sajida Foundation, Dhaka</div>
+        <ul class="tl-bullets">
+          <li>Deployed and configured EDR solutions and detection policies; monitored endpoint events</li>
+          <li>Received hands-on Wazuh training from ICREONE (SIEM configuration, log analysis, threat detection)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-label">// Skills</div>
+    <div class="section-title">Technical Arsenal</div>
+    <p class="section-desc">A comprehensive toolkit spanning defensive security, offensive testing, and automation.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3><span class="sk-icon">&#128737;</span> SOC &amp; Incident Response</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Alert Triage</span>
+          <span class="skill-tag">Threat Detection</span>
+          <span class="skill-tag">Threat Hunting</span>
+          <span class="skill-tag">Incident Investigation</span>
+          <span class="skill-tag">Escalation</span>
+          <span class="skill-tag">ServiceNow</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Zendesk</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="sk-icon">&#128202;</span> SIEM &amp; Platforms</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Wazuh</span>
+          <span class="skill-tag">Microsoft Sentinel</span>
+          <span class="skill-tag">Splunk ES</span>
+          <span class="skill-tag">Google SecOps</span>
+          <span class="skill-tag">KQL</span>
+          <span class="skill-tag">SPL</span>
+          <span class="skill-tag">Sigma</span>
+          <span class="skill-tag">TheHive</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="sk-icon">&#128187;</span> EDR &amp; Endpoint Security</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">CrowdStrike</span>
+          <span class="skill-tag">SentinelOne</span>
+          <span class="skill-tag">Microsoft Defender</span>
+          <span class="skill-tag">Sysmon</span>
+          <span class="skill-tag">Velociraptor</span>
+          <span class="skill-tag">MITRE ATT&CK</span>
+          <span class="skill-tag">MISP</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="sk-icon">&#127760;</span> Identity &amp; Network</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Active Directory</span>
+          <span class="skill-tag">LDAP</span>
+          <span class="skill-tag">Entra ID</span>
+          <span class="skill-tag">Okta</span>
+          <span class="skill-tag">Wireshark</span>
+          <span class="skill-tag">Zeek</span>
+          <span class="skill-tag">Suricata</span>
+          <span class="skill-tag">AWS CloudTrail</span>
+          <span class="skill-tag">GuardDuty</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="sk-icon">&#128274;</span> VAPT &amp; Vulnerability Assessment</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Burp Suite</span>
+          <span class="skill-tag">Nmap</span>
+          <span class="skill-tag">Metasploit</span>
+          <span class="skill-tag">Nuclei</span>
+          <span class="skill-tag">SQLmap</span>
+          <span class="skill-tag">Nessus</span>
+          <span class="skill-tag">Qualys</span>
+          <span class="skill-tag">OpenVAS</span>
+          <span class="skill-tag">OWASP Top 10</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="sk-icon">&#129440;</span> Malware &amp; Forensics</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Reverse Engineering</span>
+          <span class="skill-tag">Any.Run</span>
+          <span class="skill-tag">Cuckoo Sandbox</span>
+          <span class="skill-tag">KAPE</span>
+          <span class="skill-tag">Autopsy</span>
+          <span class="skill-tag">Volatility</span>
+          <span class="skill-tag">Magnet AXIOM</span>
+          <span class="skill-tag">VirusTotal</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="sk-icon">&#128295;</span> Systems &amp; Administration</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Windows</span>
+          <span class="skill-tag">Ubuntu</span>
+          <span class="skill-tag">Debian</span>
+          <span class="skill-tag">Kali Linux</span>
+          <span class="skill-tag">Proofpoint</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="sk-icon">&#9000;</span> Scripting &amp; Automation</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Bash</span>
+          <span class="skill-tag">PowerShell</span>
+          <span class="skill-tag">Splunk SOAR</span>
+          <span class="skill-tag">Cortex XSOAR</span>
+          <span class="skill-tag">C/C++</span>
+          <span class="skill-tag">Java</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-label">// Certifications</div>
+    <div class="section-title">Credentials &amp; Certifications</div>
+    <p class="section-desc">Practical, hands-on certifications validating real-world security skills.</p>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-badge blue">SAL2</div>
+        <div class="cert-info">
+          <h4>Security Analyst Level 2</h4>
+          <div class="cert-issuer">TryHackMe</div>
+          <div class="cert-date">Oct 2026 &middot; Score: 1573</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge green">C3SA</div>
+        <div class="cert-info">
+          <h4>Certified Cyber Security Analyst</h4>
+          <div class="cert-issuer">CyberWarFare Labs</div>
+          <div class="cert-date">Oct 2026</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge purple">CRTA</div>
+        <div class="cert-info">
+          <h4>Certified Red Team Analyst</h4>
+          <div class="cert-issuer">HackToLive Academy</div>
+          <div class="cert-date">Jul 2026</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge yellow">CCEP</div>
+        <div class="cert-info">
+          <h4>Certified Cyber Exploitation Professional</h4>
+          <div class="cert-issuer">Certification Body</div>
+          <div class="cert-date">2026</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge blue">CPPS</div>
+        <div class="cert-info">
+          <h4>Certified Professional Penetration Specialist</h4>
+          <div class="cert-issuer">Certification Body</div>
+          <div class="cert-date">2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ctf" class="ctf-section">
+  <div class="container">
+    <div class="section-label">// CTF &amp; Practice</div>
+    <div class="section-title">Hacking Platforms &amp; CTF Achievements</div>
+    <p class="section-desc">Consistently training across multiple platforms to stay sharp on real-world attack and defense scenarios.</p>
+    <div class="platforms-grid">
+      <div class="platform-card">
+        <div class="pf-header">
+          <h4>TryHackMe</h4>
+          <span class="pf-handle">letmein996</span>
+        </div>
+        <p>Global Top 1% ranking. 250+ labs completed. SAL2 module certified.</p>
+      </div>
+      <div class="platform-card">
+        <div class="pf-header">
+          <h4>PicoCTF</h4>
+          <span class="pf-handle">letmein996</span>
+        </div>
+        <p>140+ challenges solved across Forensics, Web Security, Reverse Engineering, and PWN.</p>
+      </div>
+      <div class="platform-card">
+        <div class="pf-header">
+          <h4>Hack The Box</h4>
+          <span class="pf-handle">letmein996</span>
+        </div>
+        <p>Active player. Sherlock investigations and machine solver.</p>
+      </div>
+      <div class="platform-card">
+        <div class="pf-header">
+          <h4>CyberDefenders</h4>
+          <span class="pf-handle">letmein996</span>
+        </div>
+        <p>SOC Level 1, SOC Level 2, and Malware Analyst tracks completed.</p>
+      </div>
+      <div class="platform-card">
+        <div class="pf-header">
+          <h4>Beecrowd</h4>
+          <span class="pf-handle">letmein996</span>
+        </div>
+        <p>200+ problems solved using C++ and Python.</p>
+      </div>
+      <div class="platform-card">
+        <div class="pf-header">
+          <h4>Codeforces</h4>
+          <span class="pf-handle">lazy_panda_07</span>
+        </div>
+        <p>90+ problems solved using Python.</p>
+      </div>
+    </div>
+    <div style="margin-bottom:16px"><h3 style="font-size:1.1rem;font-weight:600">CTF Competition Results</h3></div>
+    <div class="ctf-results">
+      <div class="ctf-card">
+        <h4>EWU CTF 2026</h4>
+        <div class="ctf-rank">Rank #25 / 118 Teams &middot; 3749 pts</div>
+        <p>Team UAP__FaaaaH. Personal contribution: 2350 points. Categories: Forensics, OSINT, Crypto, Web, PWN.</p>
+      </div>
+      <div class="ctf-card">
+        <h4>BCS CTF 2026</h4>
+        <div class="ctf-rank">Global Rank #84</div>
+        <p>48-hour competition at BCS ICT Fest 2026. Web Security, Reverse Engineering, Cryptography, Forensics, Binary Exploitation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="section-label">// Education</div>
+    <div class="section-title">Academic Background</div>
+    <div class="edu-cards">
+      <div class="edu-card">
+        <div class="edu-icon">&#127891;</div>
+        <div>
+          <h4>B.Sc. in Computer Science &amp; Engineering</h4>
+          <div class="edu-school">University of Asia Pacific</div>
+          <div class="edu-meta">Jun 2022 — Jul 2025 &middot; CGPA 3.56/4.00</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">&#128218;</div>
+        <div>
+          <h4>Higher Secondary Certificate (HSC)</h4>
+          <div class="edu-school">Fulbari Govt. College, Dinajpur</div>
+          <div class="edu-meta">2021 &middot; GPA 5.00/5.00</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">&#128218;</div>
+        <div>
+          <h4>Secondary School Certificate (SSC)</h4>
+          <div class="edu-school">Maddhapara Granite Mine School, Dinajpur</div>
+          <div class="edu-meta">2019 &middot; GPA 5.00/5.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-label">// Contact</div>
+    <div class="section-title">Get in Touch</div>
+    <p class="section-desc">Interested in collaboration, security projects, or opportunities? Reach out.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:roni.hasan00100@gmail.com">
+        <div class="cc-icon email">&#9993;</div>
+        <div><div class="cc-label">Email</div><div class="cc-value">roni.hasan00100@gmail.com</div></div>
+      </a>
+      <a class="contact-card" href="tel:+8801770294912">
+        <div class="cc-icon phone">&#128222;</div>
+        <div><div class="cc-label">Phone</div><div class="cc-value">+880 1770 294912</div></div>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/roni-hasan-84b8b431b" target="_blank" rel="noopener">
+        <div class="cc-icon linkedin">&#128101;</div>
+        <div><div class="cc-label">LinkedIn</div><div class="cc-value">Roni Hasan</div></div>
+      </a>
+      <div class="contact-card">
+        <div class="cc-icon loc">&#128205;</div>
+        <div><div class="cc-label">Location</div><div class="cc-value">Dhaka, Bangladesh</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Roni Hasan. Built with dedication to cybersecurity.</p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
